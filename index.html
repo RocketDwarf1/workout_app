@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1d22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1c18" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -590,10 +590,80 @@ dialog .tm { right: max(10px, env(safe-area-inset-right, 0px)) }
 .dots { display: flex; gap: 4px }
 .dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line) }
 .dots i.on { background: var(--ok); border-color: var(--ok) }
+
+/* v34: Warm stone (chosen by the user): warm stone greys, deep moss for actions and done marks,
+   soft clay for the working muscles and the set target. Dark mode is "Earth". --part is the machine part you use. */
+:root {
+  --bg: #f2eee7; --surface: #fdfbf7; --surface-2: #f6f2ec; --ink: #2a2722; --muted: #6c665c; --line: #e3ddd2;
+  --hot: #c27c5c; --hot-far: #a8664a; --act: #4d6b3a; --st: #2d2b26; --st-soft: rgba(77, 107, 58, .12);
+  --ok: #4d6b3a; --check: #8a7d55; --p0: #c27c5c; --part: #b29c80; --part-soft: rgba(178, 156, 128, .22);
+  --floor: #e8e2d7; --body: #bab4aa; --body-far: #d9d4cb; --frame: #5a554c; --shroud: #3b3832; --pad: #312e29;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171512; --surface: #1f1c18; --surface-2: #26221d; --ink: #ece6dc; --muted: #a59d90; --line: #332e27;
+  --hot: #d29274; --hot-far: #b8795c; --act: #8fb56f; --st: #e3dccf; --st-soft: rgba(255, 255, 255, .07);
+  --ok: #8fb56f; --check: #c9b97f; --p0: #d29274; --part: #a8957c; --part-soft: rgba(168, 149, 124, .22);
+  --floor: #221f1a; --body: #aaa298; --body-far: #5f5850; --frame: #8a8378; --shroud: #423c35; --pad: #524b43; } }
+:root[data-theme="dark"] {
+  --bg: #171512; --surface: #1f1c18; --surface-2: #26221d; --ink: #ece6dc; --muted: #a59d90; --line: #332e27;
+  --hot: #d29274; --hot-far: #b8795c; --act: #8fb56f; --st: #e3dccf; --st-soft: rgba(255, 255, 255, .07);
+  --ok: #8fb56f; --check: #c9b97f; --p0: #d29274; --part: #a8957c; --part-soft: rgba(168, 149, 124, .22);
+  --floor: #221f1a; --body: #aaa298; --body-far: #5f5850; --frame: #8a8378; --shroud: #423c35; --pad: #524b43; }
+/* actions use moss (--act); clay (--hot) stays for muscles, set targets and the today label */
+.btn.primary, .logf .logbtn, .tm.rest.run .tm-pill, nav.tabs a .n { background: var(--act); border-color: var(--act) }
+nav.tabs a[aria-current="page"] { border-bottom-color: var(--act) }
+@media (max-width: 760px) { nav.tabs a[aria-current="page"] { border-top-color: var(--act); border-bottom-color: transparent } }
+.sl-rest .btn.on { border-color: var(--act); color: var(--act) }
+.ctrls input[type=range] { accent-color: var(--act) }
+.day.now { border-color: var(--act); box-shadow: inset 0 3px 0 var(--act) }
+.plan.flash { box-shadow: 0 0 0 3px var(--act) }
+.car { align-items: flex-start; transition: height .2s }
+.logf input.need { border-color: var(--act); box-shadow: 0 0 0 3px var(--st-soft) }
+.selb[aria-pressed="true"], .selp[aria-pressed="true"] { color: var(--surface) }
+
+/* round B: the idle timer button would sit over the exercise text in the sheet on a phone */
+@media (max-width: 760px) { dialog .tm.idle { display: none } }
+
+/* round C: numbers in the normal app font (owner choice), digits kept aligned */
+:root { --f-mono: var(--f-body) }
+body { font-variant-numeric: tabular-nums }
+.sel-cta small { display: block; font: 500 14px var(--f-body); opacity: .85; margin-top: 2px }
+.btn.sel-cta { flex-direction: column; line-height: 1.2; padding-block: 10px }
+@media (max-width: 760px) { header.top .wrap { padding-right: 148px } }
+.day.rest .pfoot { padding: 0 14px 14px }
+.day.rest .pfoot .btn { color: var(--ink) }
+
+/* round D: resume a workout from the Week tab */
+#wkResume .resume { display: flex; align-items: center; gap: 12px; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px }
+#wkResume .resume span { display: flex; flex-direction: column }
+#wkResume .resume small { color: var(--muted); font-size: 14px }
+#weekGrid.busy .day.rest [data-startnow] { display: none }
+.sl-rest > span { white-space: nowrap }
+
+/* round F: the confirm dialog stands out from the dimmed page in dark mode */
+#ask { border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.35) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #ask { background: var(--surface-2) } }
+:root[data-theme="dark"] #ask { background: var(--surface-2) }
+
+/* v34: settings button and dialog */
+.setb { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); cursor: pointer; align-self: center; margin-left: auto }
+.setb:focus-visible { outline: 2px solid var(--act); outline-offset: 2px }
+header.top .wrap { align-items: center }
+dialog.setd h2 { margin: 0 0 12px; font-size: 20px }
+.thm { border: 0; margin: 0; padding: 0; display: grid; gap: 8px }
+.thm legend { font-weight: 600; margin-bottom: 8px; padding: 0 }
+.thm label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer }
+.thm label:has(input:checked) { border-color: var(--act); background: color-mix(in srgb, var(--act) 10%, var(--surface)) }
+.thm input { accent-color: var(--act); width: 20px; height: 20px; margin: 0 }
+.thm small { display: block; color: var(--muted); font-size: 13px }
+.setd-f { display: flex; justify-content: flex-end; margin-top: 16px }
+@media (max-width: 760px) { header.top .wrap { padding-right: 104px; gap: 8px } header.top h1 { font-size: 20px } .setb { width: 38px; height: 38px } }
 </style>
 </head><body>
+<script>try{var t=localStorage.getItem('u6-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <header class="top"><div class="wrap">
   <h1>Unit 6 Training Guide</h1>
+  <button type="button" class="setb" id="setBtn" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18.88 9.87 L21.46 10.38 L21.46 13.62 L18.88 14.13 L18.37 15.36 L19.84 17.54 L17.54 19.84 L15.36 18.37 L14.13 18.88 L13.62 21.46 L10.38 21.46 L9.87 18.88 L8.64 18.37 L6.46 19.84 L4.16 17.54 L5.63 15.36 L5.12 14.13 L2.54 13.62 L2.54 10.38 L5.12 9.87 L5.63 8.64 L4.16 6.46 L6.46 4.16 L8.64 5.63 L9.87 5.12 L10.38 2.54 L13.62 2.54 L14.13 5.12 L15.36 5.63 L17.54 4.16 L19.84 6.46 L18.37 8.64 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
 </div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
   <a href="#week" data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Week</span></a>
@@ -653,8 +723,8 @@ dialog .tm { right: max(10px, env(safe-area-inset-right, 0px)) }
     <button class="btn" id="selNext" type="button" aria-label="Next exercise">→</button>
   </div>
   <div class="car" id="car" hidden></div>
-  <div class="empty" id="selEmpty"><h2>No workout yet</h2><span>Pick a plan and tap <b>Start</b>. You do one set of each exercise, then go round again; each set appears here ready to log.</span>
-    <div class="row"><button type="button" class="btn primary big" data-go="week">This week’s plan</button><button type="button" class="btn big" data-go="plans">All plans</button></div></div>
+  <div class="empty" id="selEmpty"><h2>No workout yet</h2><span>Start your next workout, or pick any plan. You do one set of each exercise, then go round again; each set appears here ready to log.</span>
+    <div class="row"><button type="button" class="btn primary big sel-cta" id="selCta" data-go="week">This week’s plan</button><button type="button" class="btn big" data-go="plans">All plans</button></div></div>
   <div id="selMore" hidden>
     <div class="selhead"><h3>In this workout</h3><span class="pnote" id="selSum"></span></div>
     <ol class="sellist" id="selJump"></ol>
@@ -672,7 +742,7 @@ dialog .tm { right: max(10px, env(safe-area-inset-right, 0px)) }
   <div class="sheet-in">
     <div class="stage">
       <canvas id="dcanvas" width="640" height="640" aria-label="Animated figure doing the exercise"></canvas>
-      <div class="skey"><span><i class="sw" style="background:var(--hot)"></i>Muscles doing the work</span><span><i class="sw" style="background:var(--st)"></i>Part of the machine, or the mat, you use</span></div>
+      <div class="skey"><span><i class="sw" style="background:var(--hot)"></i>Muscles doing the work</span><span><i class="sw" style="background:var(--part)"></i>Part of the machine, or the mat, you use</span></div>
       <div class="ctrls">
         <div class="views" id="dviews"></div>
       </div>
@@ -695,6 +765,13 @@ dialog .tm { right: max(10px, env(safe-area-inset-right, 0px)) }
     </div>
   </div>
 </dialog>
+<dialog class="ask setd" id="setDlg" aria-labelledby="setTtl"><h2 id="setTtl">Settings</h2>
+  <fieldset class="thm"><legend>Theme</legend>
+    <label><input type="radio" name="thm" value="auto"> <span>Automatic<small>Follows your phone</small></span></label>
+    <label><input type="radio" name="thm" value="light"> <span>Light</span></label>
+    <label><input type="radio" name="thm" value="dark"> <span>Dark</span></label>
+  </fieldset>
+  <div class="setd-f"><button type="button" class="btn" id="setClose">Done</button></div></dialog>
 <dialog class="ask" id="ask" aria-labelledby="askMsg"><p id="askMsg"></p><div id="askBtns"></div></dialog>
 
 <script>window.U6_APP = 1;</script>
@@ -2328,9 +2405,10 @@ function logForm(e, idp, o) {
   const kg = o.kg !== undefined ? o.kg : last && last.kg ? last.kg : '';
   const reps = o.reps || (last && last.reps) || '';
   const secs = o.secs || unitOf(e) === 's', u = secs ? 'Seconds' : 'Reps';
-  const hint = o.hint !== undefined ? o.hint : (kg || reps) ? 'Filled in from your last set. Change what differs.' : 'Fill in what you did in this set.';
+  const base = o.hint !== undefined ? o.hint : (kg || reps) ? 'Filled in from your last set. Change what differs.' : 'Fill in what you did in this set.';
+  const hint = usesKg(e) && !kg ? (reps ? 'Add the weight you used. ' + (o.hint !== undefined ? o.hint : '') : 'Add the weight and ' + (secs ? 'seconds' : 'reps') + ' you did.') : base;
   return '<form class="logf" data-logex="' + e.id + '"' + (secs ? ' data-u="s"' : '') + ' novalidate>' +
-    (usesKg(e) ? '<div class="lf-row"><label for="' + idp + '-kg">Weight</label><div class="stp"><button type="button" data-step="-2.5" aria-label="2.5 kg less">−</button><span class="inw"><input id="' + idp + '-kg" name="kg" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="' + kg + '" placeholder="–"><i>kg</i></span><button type="button" data-step="2.5" aria-label="2.5 kg more">+</button></div></div>' : '') +
+    (usesKg(e) ? '<div class="lf-row"><label for="' + idp + '-kg">Weight</label><div class="stp"><button type="button" data-step="-2.5" aria-label="2.5 kg less">−</button><span class="inw"><input id="' + idp + '-kg" name="kg" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="' + kg + '" placeholder="–"' + (kg ? '' : ' class="need"') + '><i>kg</i></span><button type="button" data-step="2.5" aria-label="2.5 kg more">+</button></div></div>' : '') +
     '<div class="lf-row"><label for="' + idp + '-reps">' + u + '</label><div class="stp"><button type="button" data-step="-1" aria-label="1 less">−</button><span class="inw"><input id="' + idp + '-reps" name="reps" type="number" inputmode="numeric" min="1" max="300" step="1" placeholder="–" value="' + reps + '"><i>' + (secs ? 's' : 'reps') + '</i></span><button type="button" data-step="1" aria-label="1 more">+</button></div></div>' +
     '<button type="submit" class="btn logbtn">' + esc(o.label || 'Log set') + '</button>' +
     '<span class="loghint">' + esc(hint) + '</span></form>';
@@ -2377,6 +2455,7 @@ function renderSheetProgress() {
 }
 function lastLine(e) { const s = lastSession(e); return s ? 'Last: ' + esc(sessionText(e, s.list)) + ' · ' + esc(agoText(s.d)) : ''; }
 function refreshProgress(onlyId) {
+  if (typeof selResume === 'function') selResume();
   document.querySelectorAll('[data-prog]').forEach(el => {
     if (onlyId && el.dataset.prog !== onlyId) return;
     const e = EXID[el.dataset.prog]; if (!e) return;
@@ -2443,7 +2522,7 @@ document.addEventListener('submit', ev => {
   const x = { t: Date.now(), d: todayStr(), sets: 1 };
   if (reps >= 1 && reps <= 999) { x.reps = reps; if (f.dataset.u === 's' && unitOf(e) !== 's') x.u = 's'; }
   if (usesKg(e) && kg > 0 && kg <= 500) x.kg = Math.round(kg * 10) / 10;
-  if (!x.kg && !x.reps) { const h = f.querySelector('.loghint'); if (h) { h.textContent = 'Fill in the ' + (usesKg(e) ? 'weight or the ' : '') + (f.dataset.u === 's' ? 'seconds.' : 'reps.'); h.classList.add('warn'); } const i0 = f.querySelector('input'); if (i0) i0.focus(); return; }
+  if (!x.reps) { const h = f.querySelector('.loghint'); if (h) { h.textContent = 'Fill in the ' + (f.dataset.u === 's' ? 'seconds' : 'reps') + ' you did.'; h.classList.add('warn'); } const i0 = f.elements.reps; if (i0) { i0.classList.add('need'); i0.focus(); } return; }
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   const p = PKEYS[PG.who], sl = f.closest('.slide'), inSheet = !!f.closest('#dProg');
   addEntry(e, p, x);
@@ -2588,7 +2667,7 @@ const C = {};
 function readColors() {
   const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
   Object.assign(C, { bg: g('--surface'), floor: g('--floor'), shroud: g('--shroud'), frame: g('--frame'), pad: g('--pad'), padEdge: g('--pad'), chrome: g('--chrome'),
-    body: g('--body'), bodyFar: g('--body-far'), face: g('--face'), grip: g('--grip'), gripSoft: g('--grip-soft'), hot: g('--hot'), hotFar: g('--hot-far'), st: g('--st'), stSoft: g('--st-soft'), cable: g('--cable'), steel: g('--steel'), ink: g('--ink'), surface: g('--surface') });
+    body: g('--body'), bodyFar: g('--body-far'), face: g('--face'), grip: g('--grip'), gripSoft: g('--grip-soft'), hot: g('--hot'), hotFar: g('--hot-far'), st: g('--part'), stSoft: g('--part-soft'), cable: g('--cable'), steel: g('--steel'), ink: g('--ink'), surface: g('--surface') });
 }
 readColors();
 
@@ -2755,6 +2834,20 @@ function dayStat(di) {
   const n = ids.filter(id => entriesOf(p, id).some(x => x.d === ds)).length;
   return !n ? '' : n >= ids.length ? '✓ Done' : n + ' of ' + ids.length + ' logged';
 }
+const nowPlans = di => WEEKS[WK_NOW].days[di][1].map(n => BYPLAN[n]).filter(Boolean);
+function nextTrainDay() { const today = (new Date().getDay() + 6) % 7; for (let k = 0; k < 7; k++) { const j = (today + k) % 7; if (nowPlans(j).length) return j; } return -1; }
+const DAYFULL = d => ({ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }[d] || d);
+function weekResume() {
+  /* A workout that is started but not finished gets a Resume button at the top of the week. */
+  let el = $('wkResume'); const g = $('weekGrid');
+  if (!el) { el = document.createElement('div'); el.id = 'wkResume'; g.parentNode.insertBefore(el, g); }
+  let tot = 0, dn = 0; SEL.forEach(s => { tot += setsOf(s); dn += Math.min(setsOf(s), doneOf(s).length); });
+  const on = wkSel === WK_NOW && dn > 0 && dn < tot;
+  el.hidden = !on; g.classList.toggle('busy', on);
+  let nxt = ''; if (on) { buildSteps(); const f = firstUndone(); if (f >= 0) nxt = ' · next: ' + EXID[SEL[STEPS[f].k].id].n; }
+  const pn = [...new Set(SEL.filter(s => !isWarm(s)).map(s => s.plan).filter(Boolean))].join(' + ');
+  if (on) el.innerHTML = '<div class="resume"><span><b>' + esc(pn || 'Workout') + ' in progress</b><small>' + dn + ' of ' + tot + ' sets logged' + esc(nxt) + '</small></span><button type="button" class="btn primary big" data-go="selected">Resume</button></div>';
+}
 function renderWeek() {
   const wk = WEEKS[wkSel], days = wk.days, today = (new Date().getDay() + 6) % 7;
   chipRow($('fWeek'), WEEKS.map((w, i) => [i, 'Week ' + w.k + (i === WK_NOW ? ' · this week' : '')]), wkSel, v => { wkSel = v; renderWeek(); });
@@ -2762,7 +2855,7 @@ function renderWeek() {
   const card = ([d, names], di, hero) => {
     const ws = names.map(n => BYPLAN[n]).filter(Boolean), now = wkSel === WK_NOW && di === today;
     const dn = '<span class="dn">' + d + (now ? '<small>today</small>' : '') + '</span>';
-    if (!ws.length) return '<div class="day rest' + (now ? ' now' : '') + '"><div class="dhead">' + dn + '<span class="dt"><b>Rest day</b>' + (hero ? '<small>Nothing planned. Pick another day below, or a plan, if you want to train.</small>' : '') + '</span></div></div>';
+    if (!ws.length) return '<div class="day rest' + (now ? ' now' : '') + '"><div class="dhead">' + dn + '<span class="dt"><b>Rest day</b>' + (hero ? '<small>Nothing planned today. Rest, or train anyway.</small>' : '') + '</span></div>' + (hero && now && nextTrainDay() >= 0 ? '<div class="pfoot"><button type="button" class="btn" data-startnow="' + nextTrainDay() + '">Start ' + esc(DAYFULL(WEEKS[WK_NOW].days[nextTrainDay()][0])) + '’s workout</button></div>' : '') + '</div>';
     const tot = ws.reduce((a, w) => a + w.mins, 0), wu = warmFor(ws), nEx = ws.reduce((a, w) => a + w.e.length, 0);
     return '<details class="day' + (now ? ' now' : '') + '"' + (hero ? ' open' : '') + '><summary>' + dn +
       '<span class="dt"><b>' + esc(ws.map(w => w.n).join(' + ')) + '</b><small>' + tot + ' min · ' + nEx + ' exercises · ' + Math.max(...ws.map(planRounds)) + ' rounds</small></span><span class="dstat" data-daystat="' + di + '">' + dayStat(di) + '</span></summary>' +
@@ -2772,6 +2865,7 @@ function renderWeek() {
   };
   const hero = wkSel === WK_NOW;
   $('weekGrid').innerHTML = (hero ? card(days[today], today, true) + '<h3 class="sect">Rest of the week</h3>' : '') + days.map((d, di) => (hero && di === today ? '' : card(d, di, false))).join('');
+  weekResume();
   let h = '<thead><tr><th>Muscle</th>' + days.map(d => '<th>' + d[0] + '</th>').join('') + '<th>Sessions</th></tr></thead><tbody>';
   for (const m of MUSCLES) {
     let n = 0;
@@ -2787,7 +2881,9 @@ function show(v) {
   lastView = v; const tt = $('toast'); if (tt && Date.now() - toastAt > 400) tt.hidden = true;
   VIEWS_LIST.forEach(k => { $('v-' + k).hidden = k !== v; });
   document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
-  if (v === 'selected') requestAnimationFrame(() => { car.scrollLeft = selI * car.clientWidth; paintSlides(); });
+  if (v === 'week') weekResume();
+  if (v === 'selected') selResume();
+  if (v === 'selected') requestAnimationFrame(() => { car.style.height = ''; car.scrollLeft = selI * car.clientWidth; paintSlides(); fitCar(); });
   if (v === 'exercises') requestAnimationFrame(() => cardCanvases.forEach(cv => paint(cv, cv._e, REDUCED ? 1 : 0, cv._e.view)));
 }
 function route() {
@@ -2865,9 +2961,9 @@ function syncSel() {
     if (b.classList.contains('selb')) { b.textContent = on ? '✓' : '+'; b.setAttribute('aria-label', on ? 'Remove from workout' : 'Add to workout'); b.title = on ? 'In your workout' : 'Add to workout'; }
     else b.textContent = on ? '✓ In your workout · remove' : '+ Add to workout';
   });
-  const n = $('nSel'); if (n) { const left = STEPS.length - doneN(); n.textContent = !SEL.length ? '' : left ? left : '✓'; n.classList.toggle('ok', !!SEL.length && !left); n.parentNode.setAttribute('aria-label', 'Workout' + (SEL.length ? ', ' + (left ? left + ' sets left' : 'all done') : '')); }
+  const n = $('nSel'); if (n) { const left = STEPS.length - doneN(); n.textContent = !SEL.length ? '' : left ? left : '✓'; n.classList.toggle('ok', !!SEL.length && !left); n.title = left ? left + ' sets left' : ''; n.parentNode.setAttribute('aria-label', 'Workout' + (SEL.length ? ', ' + (left ? left + ' sets left' : 'all done') : '')); }
 }
-let selI = 0;
+let selI = 0, selFresh = true;
 const car = $('car');
 const selCanvas = () => { const s = car.children[selI]; return s ? s.querySelector('canvas') : null; };
 function paintSlides() { car.querySelectorAll('canvas').forEach(cv => paint(cv, cv._e, REDUCED ? 1 : 0, 'q')); }
@@ -2887,15 +2983,16 @@ function slStatHTML(i) {
     const ls = lastSession(e, true), prevKg = d.length && d[d.length - 1].kg;
     return setChips(s, e) + (ls ? '<div class="sl-last">Last time (' + esc(agoText(ls.d)) + '): <b>' + esc(sessionText(e, ls.list)) + '</b></div>' : '') +
       (canLog() ? logForm(e, 'sl-' + i, { reps: repsGuess(s.r) || (d.length && d[d.length - 1].reps) || undefined, kg: prevKg || undefined, secs: /\d\s*s$/.test(String(s.r || '')), label: 'Log set ' + st.n + ' of ' + setsOf(s),
-        hint: (prevKg ? 'Weight from your last set, ' : '') + (s.r ? ((/\d\s*s$/.test(String(s.r)) || unitOf(e) === 's') ? (prevKg ? 'time' : 'Time') : (prevKg ? 'reps' : 'Reps')) + ' from your goal. ' : '') + 'Change what differs.' }) : '');
+        hint: (prevKg ? 'Weight from your last set. ' : usesKg(e) && (lastOf(PKEYS[PG.who], e.id) || {}).kg ? 'Weight from last time. ' : '') + (repsGuess(s.r) ? ((/\d\s*s$/.test(String(s.r)) || unitOf(e) === 's') ? 'Time' : 'Reps') + ' from your goal (' + repsGuess(s.r) + ((/\d\s*s$/.test(String(s.r)) || unitOf(e) === 's') ? ' s' : ' reps') + '). Change it only if you did something different.' : 'Fill in what you did.') }) : '');
   }
   const nx = nextUndone(i), canUndo = d.length === st.n;
   let h = '<div class="sl-done"><div><b>✓ Set ' + st.n + ' logged</b><span>' + esc(setText(e, mine)) + '</span></div>' + (canUndo ? '<button type="button" class="btn" data-unlog="' + i + '">Undo</button>' : '') + '</div>';
-  if (nx < 0) return h + '<div class="sl-fin"><b>Workout complete</b><span>' + (ROUNDS ? ROUNDS + ' round' + (ROUNDS === 1 ? '' : 's') + ', ' : '') + STEPS.length + ' sets logged today.</span><button type="button" class="btn primary big" data-go="week">Back to this week</button><button type="button" class="linkb" data-selclear>Clear the workout list</button></div>';
-  const ns = STEPS[nx], ne = EXID[SEL[ns.k].id], newRound = ns.r !== st.r && nx > i;
+  if (nx < 0) return h + '<div class="sl-fin"><b>Workout complete</b><span>' + (ROUNDS ? ROUNDS + ' round' + (ROUNDS === 1 ? '' : 's') + ', ' : '') + STEPS.length + ' sets logged today.</span><button type="button" class="btn primary big" data-go="week">Back to this week</button></div>';
+  const ns = STEPS[nx], ne = EXID[SEL[ns.k].id], endOfRound = !STEPS[i + 1] || STEPS[i + 1].r !== st.r, newRound = ns.r !== st.r && nx > i && endOfRound && ns.r === STEPS[i + 1].r;
+  h += REST_BTNS('Start rest', newRound && st.r ? 90 : 0);
   if (newRound) h += '<div class="sl-round"><b>' + esc(st.r ? 'Round ' + st.r + ' done' : 'Warm-up done') + '</b><span>' + (st.r ? 'Rest about 60–90 seconds, then start the next round.' : 'Get the first station ready.') + '</span></div>';
-  h += '<button type="button" class="btn primary big" data-seljump="' + nx + '">' + (newRound ? 'Start ' + esc(roundName(ns.r).toLowerCase()) + ': ' : 'Next: ') + esc(ne.n) + ' →</button>';
-  return h + REST_BTNS(newRound && st.r ? 'Rest' : 'Rest', newRound && st.r ? 90 : 0);
+  h += '<button type="button" class="btn primary big" data-seljump="' + nx + '">' + (newRound ? esc(roundName(ns.r)) + ': ' : nx === i + 1 ? 'Next: ' : 'Next to log: ') + esc(ne.n) + ' →</button>';
+  return h;
 }
 function slideHTML(st, i) {
   const s = SEL[st.k], e = EXID[s.id], goal = repsTxt(s);
@@ -2907,8 +3004,10 @@ function slideHTML(st, i) {
     '<details class="howd"><summary>How to do it</summary><p>' + esc(e.how) + '</p><p><b>Watch out for:</b> ' + esc(e.watch) + '</p></details>' +
     '<div class="sl-btns"><button type="button" class="btn" data-ex="' + e.id + '">Full details</button><button type="button" class="btn" data-selrm="' + st.k + '">Remove from workout</button></div></div></article>';
 }
+function fitCar() { const s = car.children[selI]; if (!s || !s.offsetHeight) { car.style.height = ''; return; } car.style.height = (s.offsetHeight + car.offsetHeight - car.clientHeight) + 'px'; }
+car.addEventListener('toggle', () => requestAnimationFrame(fitCar), true);
 function renderSelNav() {
-  const n = STEPS.length; $('selBar').hidden = !n; $('selMore').hidden = !n;
+  const n = STEPS.length; requestAnimationFrame(fitCar); $('selBar').hidden = !n; $('selMore').hidden = !n;
   if (!n) return;
   const st = STEPS[selI], dn = doneN();
   $('selPos').innerHTML = '<span>' + esc(roundName(st.r)) + '</span><small>' + dn + ' of ' + n + ' sets</small>';
@@ -2918,7 +3017,7 @@ function renderSelNav() {
   const row = (s, k) => { const d = doneOf(s).length, tot = setsOf(s), full = d >= tot, cur = STEPS[selI].k === k;
     const tgt = STEPS.findIndex((o, j) => o.k === k && !stepDone(j)), go = tgt >= 0 ? tgt : STEPS.findIndex(o => o.k === k);
     return '<li><button type="button" data-seljump="' + go + '" aria-current="' + cur + '"><span class="ck' + (full ? ' on' : '') + '">' + (full ? '✓' : '') + '</span><span class="nm">' + esc(EXID[s.id].n) +
-      '<span class="dots" aria-label="' + d + ' of ' + tot + ' sets done">' + Array.from({ length: tot }, (_, j) => '<i class="' + (j < d ? 'on' : '') + '"></i>').join('') + '</span></span><span class="tg">' + (s.s ? s.s + ' × ' + esc(s.r) : tot + ' sets') + '</span></button></li>'; };
+      (tot > 1 ? '<span class="dots" aria-label="' + d + ' of ' + tot + ' sets done">' + Array.from({ length: tot }, (_, j) => '<i class="' + (j < d ? 'on' : '') + '"></i>').join('') + '</span>' : '') + '</span><span class="tg">' + (s.s ? s.s + ' × ' + esc(s.r) : tot + ' sets') + '</span></button></li>'; };
   const warm = SEL.map((s, k) => [s, k]).filter(([s]) => isWarm(s)), main = SEL.map((s, k) => [s, k]).filter(([s]) => !isWarm(s));
   $('selJump').innerHTML = (warm.length ? '<li class="grp">Warm-up · once</li>' + warm.map(([s, k]) => row(s, k)).join('') : '') +
     (main.length ? '<li class="grp">Circuit · ' + ROUNDS + ' round' + (ROUNDS === 1 ? '' : 's') + ', one set of each per round</li>' + main.map(([s, k]) => row(s, k)).join('') : '');
@@ -2929,11 +3028,24 @@ function selRefresh() {
   car.querySelectorAll('[data-slstat]').forEach(el => { const i = +el.dataset.slstat; if (!STEPS[i] || (act && el.contains(act) && act.tagName === 'INPUT')) return; el.innerHTML = slStatHTML(i); });
   renderSelNav(); syncSel();
 }
+function emptyCta() {
+  /* Offer today's workout, or on a rest day the next training day, so the button always starts something. */
+  const b = $('selCta'), wk = WEEKS[WK_NOW], today = (new Date().getDay() + 6) % 7, di = nextTrainDay();
+  if (di < 0) { b.textContent = 'This week’s plan'; b.dataset.go = 'week'; delete b.dataset.startnow; return; }
+  delete b.dataset.go; b.dataset.startnow = di;
+  b.innerHTML = esc(di === today ? 'Start today’s workout' : 'Start ' + DAYFULL(wk.days[di][0]) + '’s workout') + '<small>' + esc(nowPlans(di).map(w => w.n).join(' + ')) + '</small>';
+}
+function selResume() {
+  /* After a reload, open the workout at the next set still to log (once the saved progress has loaded). */
+  if (!selFresh || !STEPS.length || PG.state !== 'ready') return;
+  selFresh = false; const f = firstUndone(); if (f > 0) { if (!$('v-selected').hidden && car.clientWidth) selGo(f); else { selI = f; renderSelNav(); } }
+}
 function renderSelected() {
   buildSteps();
   selI = Math.max(0, Math.min(selI, STEPS.length - 1));
-  if (!STEPS.length) { car.innerHTML = ''; car.hidden = true; $('selEmpty').hidden = false; renderSelNav(); syncSel(); return; }
+  if (!STEPS.length) { car.innerHTML = ''; car.hidden = true; $('selEmpty').hidden = false; emptyCta(); renderSelNav(); syncSel(); return; }
   car.hidden = false; $('selEmpty').hidden = true;
+  selResume();
   car.innerHTML = STEPS.map(slideHTML).join('');
   car.querySelectorAll('.slide').forEach((sl, i) => { sl.querySelector('canvas')._e = EXID[SEL[STEPS[i].k].id]; });
   renderSelNav(); syncSel();
@@ -2948,7 +3060,7 @@ function stepLogged(i, x) {
   s.done = doneOf(s).map(y => y.t).concat([x.t]);
   try { localStorage.setItem(SEL_KEY, JSON.stringify(SEL)); } catch (_) {}
   selRefresh();
-  const sl = car.children[i], fin = sl && sl.querySelector('.sl-fin, .sl-round'); if (fin) fin.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+  const sl = car.children[i], fin = sl && sl.querySelector('.sl-fin, .sl-round'); if (fin) { const el = fin.classList.contains('sl-round') ? sl.querySelector('.sl-done') : $('v-selected'), bar = $('selBar').getBoundingClientRect().bottom; const top = el.getBoundingClientRect().top + window.scrollY - (fin.classList.contains('sl-round') ? bar + 12 : 60); window.scrollTo({ top: Math.max(0, top), behavior: REDUCED ? 'auto' : 'smooth' }); }
 }
 let carTick = 0;
 car.addEventListener('scroll', () => { if (carTick) return; carTick = requestAnimationFrame(() => { carTick = 0; const i = Math.round(car.scrollLeft / Math.max(1, car.clientWidth)); if (i !== selI && i >= 0 && i < STEPS.length) { selI = i; renderSelNav(); } }); }, { passive: true });
@@ -2960,7 +3072,9 @@ function startWorkout(plans) {
   if (same) { const f = firstUndone(); selI = f < 0 ? 0 : f; renderSelNav(); open(); return; }
   const replace = () => { const old = JSON.parse(JSON.stringify(SEL)), oi = selI; SEL = items; selI = 0; selSave(); open(); if (old.length) toast('Workout replaced', 'Undo', () => { SEL = old; selI = oi; selSave(); }); };
   if (!SEL.length || allDone()) { replace(); return; }
-  ask('Your current workout still has sets to do. Start this plan instead, or add its exercises to the rounds? Everything you logged stays saved.', [['Start this plan instead', 'r', 1], ['Add to the rounds', 'a'], ['Cancel', null]]).then(v => {
+  const pn = (plans.some(w => w.kind !== 'warm') ? plans.filter(w => w.kind !== 'warm') : plans).map(w => '“' + w.n + '”').join(' + ') || 'this plan';
+  buildSteps(); const dn = doneN();
+  ask('You are ' + dn + ' of ' + STEPS.length + ' sets into your current workout. Start ' + pn + ' instead, or add its exercises to your workout? Sets you logged stay saved, and you can undo.', [['Start ' + pn + ' instead', 'r', 1], ['Add to my workout', 'a'], ['Cancel', null]]).then(v => {
     if (v === 'r') replace();
     else if (v === 'a') { plans.forEach(selAddPlan); selSave(); const f = firstUndone(); selI = f < 0 ? 0 : f; renderSelNav(); open(); }
   });
@@ -2976,6 +3090,8 @@ document.addEventListener('click', ev => {
   if (stp) { const w = PLANID[stp.dataset.startplan]; if (w) startWorkout([w]); return; }
   const sd = t.closest('[data-selday]');
   if (sd) { const ws = dayPlans(+sd.dataset.selday); let n = selAddPlan(warmFor(ws)); ws.forEach(w => { n += selAddPlan(w); }); selSave(); toast(n ? 'Added ' + n + ' exercises to your workout' : 'Already in your workout', 'Open', () => { location.hash = 'selected'; }); return; }
+  const sn = t.closest('[data-startnow]');
+  if (sn) { const ws = WEEKS[WK_NOW].days[+sn.dataset.startnow][1].map(n => BYPLAN[n]).filter(Boolean); startWorkout([warmFor(ws), ...ws]); return; }
   const sy = t.closest('[data-startday]');
   if (sy) { const ws = dayPlans(+sy.dataset.startday); startWorkout([warmFor(ws), ...ws]); return; }
   const rm = t.closest('[data-selrm]');
@@ -2997,6 +3113,21 @@ function onProgress() {
   selRefresh();
 }
 
+
+/* v34: settings, theme choice (auto / light / dark), saved under u6-theme */
+(function(){
+  const dlg=$('setDlg'), root=document.documentElement;
+  const get=()=>{try{const t=localStorage.getItem('u6-theme');return t==='light'||t==='dark'?t:'auto'}catch(e){return 'auto'}};
+  const metas=[...document.querySelectorAll('meta[name=theme-color]')]; metas.forEach(m=>m.dataset.orig=m.content);
+  const bar=t=>metas.forEach(m=>m.content=t==='auto'?m.dataset.orig:getComputedStyle(root).getPropertyValue('--surface').trim());
+  bar(get());
+  const apply=t=>{ if(t==='auto') delete root.dataset.theme; else root.dataset.theme=t; bar(t);
+    try{ t==='auto'?localStorage.removeItem('u6-theme'):localStorage.setItem('u6-theme',t) }catch(e){} };
+  $('setBtn').addEventListener('click',()=>{ const t=get(); dlg.querySelectorAll('input[name=thm]').forEach(r=>r.checked=r.value===t); dlg.showModal(); });
+  dlg.addEventListener('change',e=>{ if(e.target.name==='thm') apply(e.target.value); });
+  $('setClose').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+})();
 /* ===== stopwatch and rest timer ===== */
 const TM = { mode: 'sw', run: false, t0: 0, acc: 0, dur: 0, open: false, done: false };
 const tmEl = document.createElement('div'); tmEl.className = 'tm'; tmEl.id = 'tm';
@@ -3026,6 +3157,7 @@ function tmDraw() {
 }
 setInterval(() => { if (TM.run) tmDraw(); }, 200);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tmDraw(); });
+document.addEventListener('click', ev => { if (TM.open && !ev.target.closest('#tm') && !ev.target.closest('[data-rest]')) { TM.open = false; $('tmPanel').hidden = true; $('tmPill').setAttribute('aria-expanded', 'false'); } });
 tmEl.addEventListener('click', ev => {
   const t = ev.target;
   if (t.closest('#tmPill') || t.closest('#tmHide')) { TM.open = !TM.open && !t.closest('#tmHide'); $('tmPanel').hidden = !TM.open; $('tmPill').setAttribute('aria-expanded', String(TM.open)); if (TM.done) { TM.done = false; TM.mode = 'sw'; TM.acc = 0; } tmDraw(); return; }
